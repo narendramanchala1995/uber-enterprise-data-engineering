@@ -1,0 +1,61 @@
+{
+	"name": "DS_UBER_LANDING_CSV",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_uber_mi",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "uber_trips_2026_11_28.csv",
+				"folderPath": "trips",
+				"fileSystem": "landing"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "trip_id",
+				"type": "String"
+			},
+			{
+				"name": "driver_id",
+				"type": "String"
+			},
+			{
+				"name": "customer_id",
+				"type": "String"
+			},
+			{
+				"name": "pickup_location",
+				"type": "String"
+			},
+			{
+				"name": "drop_location",
+				"type": "String"
+			},
+			{
+				"name": "trip_date",
+				"type": "String"
+			},
+			{
+				"name": "distance_km",
+				"type": "String"
+			},
+			{
+				"name": "fare_amount",
+				"type": "String"
+			},
+			{
+				"name": "payment_type",
+				"type": "String"
+			}
+		]
+	}
+}
