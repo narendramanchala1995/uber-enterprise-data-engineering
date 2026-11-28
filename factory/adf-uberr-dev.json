@@ -1,0 +1,16 @@
+{
+	"name": "adf-uberr-dev",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "8bdf4ecd-aebc-41f2-837c-d94fb49a4148",
+		"tenantId": "2187c602-70e8-4f95-9952-4d2a69986ee9"
+	}
+}
