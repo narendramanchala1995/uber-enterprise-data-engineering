@@ -1,0 +1,52 @@
+{
+	"name": "DS_UBER_INGESTION_CONFIG",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_uber_mi",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "ingestion_config.csv",
+				"fileSystem": "config"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "SourceFileSystem",
+				"type": "String"
+			},
+			{
+				"name": "SourceDirectory",
+				"type": "String"
+			},
+			{
+				"name": "SourceFileName",
+				"type": "String"
+			},
+			{
+				"name": "SinkFileSystem",
+				"type": "String"
+			},
+			{
+				"name": "SinkDirectory",
+				"type": "String"
+			},
+			{
+				"name": "SinkFileName",
+				"type": "String"
+			},
+			{
+				"name": "IsActive",
+				"type": "String"
+			}
+		]
+	}
+}
