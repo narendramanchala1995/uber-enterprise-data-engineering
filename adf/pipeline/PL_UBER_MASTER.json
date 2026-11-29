@@ -102,12 +102,7 @@
 								"sink": {
 									"type": "DelimitedTextSink",
 									"storeSettings": {
-										"type": "AzureBlobFSWriteSettings",
-										"metadata": [
-											{
-												"value": ""
-											}
-										]
+										"type": "AzureBlobFSWriteSettings"
 									},
 									"formatSettings": {
 										"type": "DelimitedTextWriteSettings",
@@ -130,9 +125,9 @@
 									"referenceName": "DS_UBER_LANDING_CSV",
 									"type": "DatasetReference",
 									"parameters": {
-										"pFileSystem": "@item().SinkFileSystem",
-										"pDirectory": "@item().SinkDirectory",
-										"pFileName": "@item().SinkFileName"
+										"pFileSystem": "@item().SourceFileSystem",
+										"pDirectory": "@item().SourceDirectory",
+										"pFileName": "@item().SourceFileName"
 									}
 								}
 							],
@@ -141,12 +136,9 @@
 									"referenceName": "DS_UBER_BRONZE_CSV",
 									"type": "DatasetReference",
 									"parameters": {
-										"pFileSystem": {
-											"value": "@item().SourceFileSystem",
-											"type": "Expression"
-										},
-										"pDirectory": "@item().SourceDirectory",
-										"pFileName": "@item().SourceFileName"
+										"pFileSystem": "@item().SinkFileSystem",
+										"pDirectory": "@item().SinkDirectory",
+										"pFileName": "@item().SinkFileName"
 									}
 								}
 							]
