@@ -34,7 +34,7 @@
 				}
 			},
 			{
-				"name": "Filter1",
+				"name": "FLT_ACTIVE_CONFIG",
 				"type": "Filter",
 				"dependsOn": [
 					{
@@ -54,6 +54,35 @@
 						"value": "@equals(item().IsActive, '1')",
 						"type": "Expression"
 					}
+				}
+			},
+			{
+				"name": "FE_PROCESS_FILES",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "FLT_ACTIVE_CONFIG",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('FLT_ACTIVE_CONFIG').output.Value",
+						"type": "Expression"
+					},
+					"isSequential": true
+				}
+			},
+			{
+				"name": "WAIT_TEST_FOREACH",
+				"type": "Wait",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"waitTimeInSeconds": 1
 				}
 			}
 		],
