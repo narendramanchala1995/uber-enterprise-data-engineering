@@ -73,16 +73,80 @@
 						"value": "@activity('FLT_ACTIVE_CONFIG').output.Value",
 						"type": "Expression"
 					},
-					"isSequential": true
-				}
-			},
-			{
-				"name": "WAIT_TEST_FOREACH",
-				"type": "Wait",
-				"dependsOn": [],
-				"userProperties": [],
-				"typeProperties": {
-					"waitTimeInSeconds": 1
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "COPY_DYNAMIC_TO_BRONZE",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "DelimitedTextSource",
+									"storeSettings": {
+										"type": "AzureBlobFSReadSettings",
+										"recursive": true,
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "DelimitedTextReadSettings"
+									}
+								},
+								"sink": {
+									"type": "DelimitedTextSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "DelimitedTextWriteSettings",
+										"quoteAllText": true,
+										"fileExtension": ".txt"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_UBER_LANDING_CSV",
+									"type": "DatasetReference",
+									"parameters": {
+										"pFileSystem": "@item().SinkFileSystem",
+										"pDirectory": "@item().SinkDirectory",
+										"pFileName": "@item().SinkFileName"
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_UBER_BRONZE_CSV",
+									"type": "DatasetReference",
+									"parameters": {
+										"pFileSystem": {
+											"value": "@item().SourceFileSystem",
+											"type": "Expression"
+										},
+										"pDirectory": "@item().SourceDirectory",
+										"pFileName": "@item().SourceFileName"
+									}
+								}
+							]
+						}
+					]
 				}
 			}
 		],
