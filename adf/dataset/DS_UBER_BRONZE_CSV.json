@@ -5,34 +5,14 @@
 			"referenceName": "ls_adls_uber_mi",
 			"type": "LinkedServiceReference"
 		},
-		"parameters": {
-			"pFileSystem": {
-				"type": "string"
-			},
-			"pDirectory": {
-				"type": "string"
-			},
-			"pFileName": {
-				"type": "string"
-			}
-		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": {
-					"value": "@dataset().pFileName",
-					"type": "Expression"
-				},
-				"folderPath": {
-					"value": "@dataset().pDirectory",
-					"type": "Expression"
-				},
-				"fileSystem": {
-					"value": "@dataset().pFileSystem",
-					"type": "Expression"
-				}
+				"fileName": "uber_trips_2026_11_28.csv",
+				"folderPath": "trips",
+				"fileSystem": "bronze"
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
