@@ -186,7 +186,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "vPipelineRunId",
-					"value": "@pipeline().RunId"
+					"value": {
+						"value": "@pipeline().RunId",
+						"type": "Expression"
+					}
 				}
 			},
 			{
@@ -207,7 +210,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "vPipelineName",
-					"value": "@pipeline().Pipeline"
+					"value": {
+						"value": "@pipeline().Pipeline",
+						"type": "Expression"
+					}
 				}
 			},
 			{
@@ -228,8 +234,119 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "vStartTime",
+					"value": {
+						"value": "@utcNow()",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "SET_End_Time",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "vEndTime",
 					"value": "@utcNow()"
 				}
+			},
+			{
+				"name": "COPY_AUDIT_SUCCESS",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "FE_PROCESS_FILES",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"additionalColumns": [
+							{
+								"name": "PipelineName",
+								"value": {
+									"value": "@pipeline().Pipeline",
+									"type": "Expression"
+								}
+							},
+							{
+								"name": "PipelineRunId",
+								"value": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							},
+							{
+								"name": "PipelineStatus",
+								"value": {
+									"value": "Succeeded",
+									"type": "Expression"
+								}
+							},
+							{
+								"name": "StartTime",
+								"value": {
+									"value": "@variables('vStartTime')",
+									"type": "Expression"
+								}
+							},
+							{
+								"name": "EndTime",
+								"value": {
+									"value": "@variables('vEndTime')",
+									"type": "Expression"
+								}
+							}
+						],
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": false,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings",
+							"copyBehavior": "MergeFiles"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings",
+							"filePattern": "setOfObjects"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "DS_UBER_AUDIT_SEED",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_UBER_AUDIT_JSON",
+						"type": "DatasetReference"
+					}
+				]
 			}
 		],
 		"variables": {
@@ -243,6 +360,9 @@
 				"type": "String"
 			},
 			"vStartTime": {
+				"type": "String"
+			},
+			"vEndTime": {
 				"type": "String"
 			}
 		},
