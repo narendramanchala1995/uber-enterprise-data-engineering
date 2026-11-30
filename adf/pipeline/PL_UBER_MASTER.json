@@ -5,7 +5,14 @@
 			{
 				"name": "LK_GET_ACTIVE_CONFIG",
 				"type": "Lookup",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "SET_START_TIME",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
@@ -146,8 +153,99 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "SET_PIPELINE_STATUS",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "vPipelineStatus",
+					"value": "InProgress"
+				}
+			},
+			{
+				"name": "SET_PIPELINE_RUN_ID",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "SET_PIPELINE_STATUS",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "vPipelineRunId",
+					"value": "@pipeline().RunId"
+				}
+			},
+			{
+				"name": "SET_PIPELINE_NAME",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "SET_PIPELINE_RUN_ID",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "vPipelineName",
+					"value": "@pipeline().Pipeline"
+				}
+			},
+			{
+				"name": "SET_START_TIME",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "SET_PIPELINE_NAME",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "vStartTime",
+					"value": "@utcNow()"
+				}
 			}
 		],
+		"variables": {
+			"vPipelineStatus": {
+				"type": "String"
+			},
+			"vPipelineRunId": {
+				"type": "String"
+			},
+			"vPipelineName": {
+				"type": "String"
+			},
+			"vStartTime": {
+				"type": "String"
+			}
+		},
 		"annotations": []
 	}
 }
