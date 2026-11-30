@@ -243,7 +243,14 @@
 			{
 				"name": "SET_End_Time",
 				"type": "SetVariable",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "FE_PROCESS_FILES",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"secureOutput": false,
 					"secureInput": false
@@ -259,7 +266,7 @@
 				"type": "Copy",
 				"dependsOn": [
 					{
-						"activity": "FE_PROCESS_FILES",
+						"activity": "SET_End_Time",
 						"dependencyConditions": [
 							"Succeeded"
 						]
