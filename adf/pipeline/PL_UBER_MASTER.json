@@ -174,6 +174,152 @@
 									"type": "Expression"
 								}
 							}
+						},
+						{
+							"name": "SET_FAILURE_STATUS",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "SET_CAPTURE_CHILD_ERROR",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "vPipelineStatus",
+								"value": "Failed"
+							}
+						},
+						{
+							"name": "SET_End_Time1",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "SET_FAILURE_STATUS",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "vEndTime",
+								"value": {
+									"value": "@utcNow()",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "COPY_AUDIT_FAILURE",
+							"type": "Copy",
+							"dependsOn": [
+								{
+									"activity": "SET_End_Time1",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "DelimitedTextSource",
+									"additionalColumns": [
+										{
+											"name": "PipelineName",
+											"value": {
+												"value": "@pipeline().Pipeline",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "PipelineRunId",
+											"value": {
+												"value": "@pipeline().RunId",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "PipelineStatus",
+											"value": {
+												"value": "Succeeded",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "StartTime",
+											"value": {
+												"value": "@variables('vStartTime')",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "EndTime",
+											"value": {
+												"value": "@variables('vEndTime')",
+												"type": "Expression"
+											}
+										},
+										{
+											"name": "ErrorMessage",
+											"value": {
+												"value": "@variables('vErrorMessage')",
+												"type": "Expression"
+											}
+										}
+									],
+									"storeSettings": {
+										"type": "AzureBlobFSReadSettings",
+										"recursive": false,
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "DelimitedTextReadSettings"
+									}
+								},
+								"sink": {
+									"type": "JsonSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings",
+										"copyBehavior": "MergeFiles"
+									},
+									"formatSettings": {
+										"type": "JsonWriteSettings",
+										"filePattern": "setOfObjects"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_UBER_AUDIT_SEED",
+									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_UBER_AUDIT_JSON",
+									"type": "DatasetReference"
+								}
+							]
 						}
 					]
 				}
@@ -381,173 +527,6 @@
 						"type": "DatasetReference"
 					}
 				]
-			},
-			{
-				"name": "SET_FAILURE_STATUS",
-				"type": "SetVariable",
-				"dependsOn": [
-					{
-						"activity": "FE_PROCESS_FILES",
-						"dependencyConditions": [
-							"Failed"
-						]
-					}
-				],
-				"policy": {
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"variableName": "vPipelineStatus",
-					"value": "Failed"
-				}
-			},
-			{
-				"name": "SET_ERROR_MESSAGE",
-				"type": "SetVariable",
-				"dependsOn": [
-					{
-						"activity": "SET_FAILURE_STATUS",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
-				"policy": {
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"variableName": "vErrorMessage",
-					"value": "@activity('FE_PROCESS_FILES').error.message"
-				}
-			},
-			{
-				"name": "COPY_AUDIT_FAILURE",
-				"type": "Copy",
-				"dependsOn": [
-					{
-						"activity": "SET_End_Time1",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"source": {
-						"type": "DelimitedTextSource",
-						"additionalColumns": [
-							{
-								"name": "PipelineName",
-								"value": {
-									"value": "@pipeline().Pipeline",
-									"type": "Expression"
-								}
-							},
-							{
-								"name": "PipelineRunId",
-								"value": {
-									"value": "@pipeline().RunId",
-									"type": "Expression"
-								}
-							},
-							{
-								"name": "PipelineStatus",
-								"value": {
-									"value": "Succeeded",
-									"type": "Expression"
-								}
-							},
-							{
-								"name": "StartTime",
-								"value": {
-									"value": "@variables('vStartTime')",
-									"type": "Expression"
-								}
-							},
-							{
-								"name": "EndTime",
-								"value": {
-									"value": "@variables('vEndTime')",
-									"type": "Expression"
-								}
-							},
-							{
-								"name": "ErrorMessage",
-								"value": {
-									"value": "@variables('vErrorMessage')",
-									"type": "Expression"
-								}
-							}
-						],
-						"storeSettings": {
-							"type": "AzureBlobFSReadSettings",
-							"recursive": false,
-							"enablePartitionDiscovery": false
-						},
-						"formatSettings": {
-							"type": "DelimitedTextReadSettings"
-						}
-					},
-					"sink": {
-						"type": "JsonSink",
-						"storeSettings": {
-							"type": "AzureBlobFSWriteSettings",
-							"copyBehavior": "MergeFiles"
-						},
-						"formatSettings": {
-							"type": "JsonWriteSettings",
-							"filePattern": "setOfObjects"
-						}
-					},
-					"enableStaging": false
-				},
-				"inputs": [
-					{
-						"referenceName": "DS_UBER_AUDIT_SEED",
-						"type": "DatasetReference"
-					}
-				],
-				"outputs": [
-					{
-						"referenceName": "DS_UBER_AUDIT_JSON",
-						"type": "DatasetReference"
-					}
-				]
-			},
-			{
-				"name": "SET_End_Time1",
-				"type": "SetVariable",
-				"dependsOn": [
-					{
-						"activity": "SET_ERROR_MESSAGE",
-						"dependencyConditions": [
-							"Succeeded"
-						]
-					}
-				],
-				"policy": {
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"variableName": "vEndTime",
-					"value": {
-						"value": "@utcNow()",
-						"type": "Expression"
-					}
-				}
 			}
 		],
 		"variables": {
