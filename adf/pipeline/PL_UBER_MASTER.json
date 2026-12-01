@@ -169,7 +169,10 @@
 							"userProperties": [],
 							"typeProperties": {
 								"variableName": "vErrorMessage",
-								"value": "@first(split(last(split(activity('COPY_DYNAMIC_TO_BRONZE').error.message, 'Message: ''')), ''''))"
+								"value": {
+									"value": "@activity('COPY_DYNAMIC_TO_BRONZE').error.message",
+									"type": "Expression"
+								}
 							}
 						}
 					]
