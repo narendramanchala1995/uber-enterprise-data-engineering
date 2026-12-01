@@ -271,7 +271,7 @@
 					{
 						"activity": "FE_PROCESS_FILES",
 						"dependencyConditions": [
-							"Failed"
+							"Succeeded"
 						]
 					}
 				],
