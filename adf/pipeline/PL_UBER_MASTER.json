@@ -391,8 +391,7 @@
 							"copyBehavior": "MergeFiles"
 						},
 						"formatSettings": {
-							"type": "JsonWriteSettings",
-							"filePattern": "setOfObjects"
+							"type": "JsonWriteSettings"
 						}
 					},
 					"enableStaging": false
@@ -405,7 +404,7 @@
 				],
 				"outputs": [
 					{
-						"referenceName": "DS_UBER_AUDIT_JSON",
+						"referenceName": "DS_UBER_Audit_Failure_JSON",
 						"type": "DatasetReference"
 					}
 				]

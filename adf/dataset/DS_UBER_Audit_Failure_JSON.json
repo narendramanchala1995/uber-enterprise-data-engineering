@@ -1,0 +1,23 @@
+{
+	"name": "DS_UBER_Audit_Failure_JSON",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_uber_mi",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@concat('audit_Failure_',pipeline().RunId,'.json')",
+					"type": "Expression"
+				},
+				"folderPath": "uber/ pipeline_runs",
+				"fileSystem": "audit"
+			}
+		},
+		"schema": {}
+	}
+}
