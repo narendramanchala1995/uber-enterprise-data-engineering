@@ -150,6 +150,27 @@
 									}
 								}
 							]
+						},
+						{
+							"name": "SET_CAPTURE_CHILD_ERROR",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "COPY_DYNAMIC_TO_BRONZE",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "vErrorMessage",
+								"value": "@first(split(last(split(activity('COPY_DYNAMIC_TO_BRONZE').error.message, 'Message: ''')), ''''))"
+							}
 						}
 					]
 				}
