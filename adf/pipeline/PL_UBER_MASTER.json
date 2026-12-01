@@ -150,23 +150,6 @@
 									}
 								}
 							]
-						},
-						{
-							"name": "SET_CAPTURE_CHILD_ERROR",
-							"type": "SetVariable",
-							"dependsOn": [],
-							"policy": {
-								"secureOutput": false,
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"variableName": "vErrorMessage",
-								"value": {
-									"value": "@activity('COPY_DYNAMIC_TO_BRONZE').error.message",
-									"type": "Expression"
-								}
-							}
 						}
 					]
 				}
