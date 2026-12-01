@@ -245,7 +245,7 @@
 				"type": "SetVariable",
 				"dependsOn": [
 					{
-						"activity": "FE_PROCESS_FILES",
+						"activity": "SET_CAPTURE_ERROR",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -502,6 +502,30 @@
 						"type": "DatasetReference"
 					}
 				]
+			},
+			{
+				"name": "SET_CAPTURE_ERROR",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "FE_PROCESS_FILES",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "vErrorMessage",
+					"value": {
+						"value": "@activity('FE_PROCESS_FILES').error.message",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"variables": {
