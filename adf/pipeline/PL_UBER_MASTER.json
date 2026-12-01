@@ -154,14 +154,7 @@
 						{
 							"name": "SET_CAPTURE_CHILD_ERROR",
 							"type": "SetVariable",
-							"dependsOn": [
-								{
-									"activity": "COPY_DYNAMIC_TO_BRONZE",
-									"dependencyConditions": [
-										"Failed"
-									]
-								}
-							],
+							"dependsOn": [],
 							"policy": {
 								"secureOutput": false,
 								"secureInput": false
