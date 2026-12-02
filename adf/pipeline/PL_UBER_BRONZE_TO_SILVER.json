@@ -3,8 +3,8 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "NB_PROCESS_BRONZE_TO_SILVER",
-				"type": "DatabricksNotebook",
+				"name": "Job_Bronze_to_Sliver",
+				"type": "DatabricksJob",
 				"dependsOn": [],
 				"policy": {
 					"timeout": "0.12:00:00",
@@ -13,7 +13,11 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "AzureDatabricks1",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"annotations": []
