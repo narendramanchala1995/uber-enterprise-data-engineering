@@ -1,0 +1,12 @@
+{
+	"name": "AzureDatabricks1",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405619341784067.7.azuredatabricks.net",
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/917dae0b-d97a-49f4-8801-3e750b585d29/resourceGroups/rg-uber-data-platform-dev/providers/Microsoft.Databricks/workspaces/dbw-uber-dev"
+		}
+	}
+}
